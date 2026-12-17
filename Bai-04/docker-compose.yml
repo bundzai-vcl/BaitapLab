@@ -1,0 +1,40 @@
+name: devops-lab4
+x-managed: &managed
+  build:
+    context: .
+    dockerfile: Dockerfile
+    target: managed
+  environment:
+    LAB4_PASSWORD: ${LAB4_PASSWORD:?Set LAB4_PASSWORD in .env}
+  healthcheck:
+    test: ["CMD-SHELL", "test -s /run/sshd.pid"]
+    interval: 2s
+    timeout: 2s
+    retries: 30
+services:
+  web-server-1:
+    <<: *managed
+    hostname: web-server-1
+    ports: ["127.0.0.1:8081:80"]
+  web-server-2:
+    <<: *managed
+    hostname: web-server-2
+    ports: ["127.0.0.1:8082:80"]
+  db-server-1:
+    <<: *managed
+    hostname: db-server-1
+  ansible:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: controller
+    working_dir: /lab
+    volumes: [".:/lab:ro"]
+    environment:
+      LAB4_PASSWORD: ${LAB4_PASSWORD:?Set LAB4_PASSWORD in .env}
+      ANSIBLE_CONFIG: /lab/ansible.cfg
+    depends_on:
+      web-server-1: {condition: service_healthy}
+      web-server-2: {condition: service_healthy}
+      db-server-1: {condition: service_healthy}
+    profiles: ["tools"]

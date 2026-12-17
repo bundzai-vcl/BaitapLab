@@ -1,0 +1,12 @@
+OWASP ZAP 2.16.1, mode safe, kiểm tra thụ động trên loopback.
+GET /api/students → 200
+GET /api/students/SV001 → 200
+GET /api/search?q=Nguyen → 200
+{
+  "alertsSummary": {
+    "High": 0,
+    "Low": 1,
+    "Medium": 0,
+    "Informational": 0
+  }
+}

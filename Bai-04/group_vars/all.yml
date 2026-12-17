@@ -1,0 +1,1 @@
+ansible_password: "{{ lookup('ansible.builtin.env', 'LAB4_PASSWORD') }}"

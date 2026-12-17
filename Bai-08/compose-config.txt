@@ -1,0 +1,1 @@
+Docker Compose CLI config --quiet: hợp lệ (exit code 0), Bài 8.

@@ -1,0 +1,3 @@
+Node.js local smoke test, standalone mode
+/health {"status": "OK"}
+/ {"message": "DevOps Lab 8 — CD Pipeline", "version": "2.0.0", "env": "production", "host": "(ẩn hostname máy kiểm thử)", "visits": null}

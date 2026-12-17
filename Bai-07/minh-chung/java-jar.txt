@@ -1,0 +1,7 @@
+=== DevOps Lab 7 � CI Pipeline Demo ===
+Calculator is running...
+10 + 5 = 15
+10 - 5 = 5
+10 * 5 = 50
+10 / 5 = 2.0
+CI Pipeline integration successful!

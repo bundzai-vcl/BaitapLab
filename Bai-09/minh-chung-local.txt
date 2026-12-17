@@ -1,0 +1,23 @@
+Nginx và Node.js cục bộ, cấu hình lấy từ hai ConfigMap.
+kubeconform strict, schema 1.32.0: 8 resources, 8 valid, 0 invalid.
+GET / qua Nginx: HTML có bảng sinh viên và yêu cầu cùng origin.
+GET /api/students qua Nginx: {
+  "success": true,
+  "data": [
+    {
+      "id": "SV001",
+      "name": "Nguyễn Văn A",
+      "grade": "K20"
+    },
+    {
+      "id": "SV002",
+      "name": "Trần Thị B",
+      "grade": "K20"
+    },
+    {
+      "id": "SV003",
+      "name": "Lê Văn C",
+      "grade": "K21"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+Git Flow thật với hai bản clone và remote bare trên máy cục bộ. Dev A và Dev B là vai mô phỏng.
+
+[workspace] git init --bare -b main <local>\origin.git
+Initialized empty Git repository in C:/Users/Admin/Documents/Codex/2026-12-17/https-github-com-phamthuongblog-vhbtpm-devops/work/git-flow-run/origin.git/
+
+[Dev A] git init -b main
+Initialized empty Git repository in C:/Users/Admin/Documents/Codex/2026-12-17/https-github-com-phamthuongblog-vhbtpm-devops/work/git-flow-run/dev-a/.git/
+
+[Dev A] git config user.name Lab 5 Dev A (local)
+
+[Dev A] git config user.email dev-a@example.invalid
+
+[Dev A] git remote add origin <local>\origin.git
+
+[Dev A] git add .
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+
+[Dev A] git commit -m chore: initialize student manager
+[main (root-commit) 16b473d] chore: initialize student manager
+ 2 files changed, 6 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+
+[Dev A] git push -u origin main
+branch 'main' set up to track 'origin/main'.
+To <workspace>\work\git-flow-run\origin.git
+ * [new branch]      main -> main
+
+[workspace] git clone <local>\origin.git dev-b
+Cloning into 'dev-b'...
+done.
+
+[Dev B] git config user.name Lab 5 Dev B (local)
+
+[Dev B] git config user.email dev-b@example.invalid
+
+[Dev A] git add .
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/student.py', LF will be replaced by CRLF the next time Git touches it
+
+[Dev A] git commit -m feat: add student model
+[main b49459d] feat: add student model
+ 1 file changed, 12 insertions(+)
+ create mode 100644 src/student.py
+
+[Dev A] git push origin main
+To <workspace>\work\git-flow-run\origin.git
+   16b473d..b49459d  main -> main
+
+[Dev B] git pull --ff-only origin main
+From <workspace>\work\git-flow-run\origin
+ * branch            main       -> FETCH_HEAD
+   16b473d..b49459d  main       -> origin/main
+Updating 16b473d..b49459d
+Fast-forward
+ src/student.py | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+ create mode 100644 src/student.py
+
+[Dev B] git add .
+
+[Dev B] git commit -m feat: add application entry point
+[main 468c79b] feat: add application entry point
+ 1 file changed, 1 insertion(+)
+ create mode 100644 src/main.py
+
+[Dev B] git push origin main
+To <workspace>\work\git-flow-run\origin.git
+   b49459d..468c79b  main -> main
+
+[Dev A] git pull --ff-only origin main
+From <workspace>\work\git-flow-run\origin
+ * branch            main       -> FETCH_HEAD
+   b49459d..468c79b  main       -> origin/main
+Updating b49459d..468c79b
+Fast-forward
+ src/main.py | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 src/main.py
+
+[Dev A] git switch -c develop
+Switched to a new branch 'develop'
+
+[Dev A] git push -u origin develop
+branch 'develop' set up to track 'origin/develop'.
+To <workspace>\work\git-flow-run\origin.git
+ * [new branch]      develop -> develop
+
+[Dev A] git switch -c feature/add-student
+Switched to a new branch 'feature/add-student'
+
+[Dev A] git add .
+
+[Dev A] git commit -m feat: add student with duplicate-ID guard
+[feature/add-student 6002bdf] feat: add student with duplicate-ID guard
+ 1 file changed, 10 insertions(+)
+ create mode 100644 src/student_manager.py
+
+[Dev A] git push -u origin feature/add-student
+branch 'feature/add-student' set up to track 'origin/feature/add-student'.
+To <workspace>\work\git-flow-run\origin.git
+ * [new branch]      feature/add-student -> feature/add-student
+
+[Dev B] git fetch origin
+From <workspace>\work\git-flow-run\origin
+ * [new branch]      develop             -> origin/develop
+ * [new branch]      feature/add-student -> origin/feature/add-student
+
+[Dev B] git switch -c develop --track origin/develop
+branch 'develop' set up to track 'origin/develop'.
+Switched to a new branch 'develop'
+
+[Dev B] git switch -c feature/search-student
+Switched to a new branch 'feature/search-student'
+
+[Dev B] git add .
+
+[Dev B] git commit -m feat: search by ID, name or class
+[feature/search-student c071bd7] feat: search by ID, name or class
+ 1 file changed, 11 insertions(+)
+ create mode 100644 src/student_search.py
+
+[Dev B] git push -u origin feature/search-student
+branch 'feature/search-student' set up to track 'origin/feature/search-student'.
+To <workspace>\work\git-flow-run\origin.git
+ * [new branch]      feature/search-student -> feature/search-student
+
+[Dev A] git fetch origin
+From <workspace>\work\git-flow-run\origin
+ * [new branch]      feature/search-student -> origin/feature/search-student
+
+[Dev A] git switch develop
+Your branch is up to date with 'origin/develop'.
+Switched to branch 'develop'
+
+[Dev A] git merge --no-ff feature/add-student -m merge: feature/add-student
+Merge made by the 'ort' strategy.
+ src/student_manager.py | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+ create mode 100644 src/student_manager.py
+
+[Dev A] git merge --no-ff origin/feature/search-student -m merge: feature/search-student
+Merge made by the 'ort' strategy.
+ src/student_search.py | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+ create mode 100644 src/student_search.py
+
+[Dev A] git push origin develop
+To <workspace>\work\git-flow-run\origin.git
+   468c79b..cada296  develop -> develop
+
+[Dev A] git switch -c feature/update-readme-a
+Switched to a new branch 'feature/update-readme-a'
+
+[Dev A] git add .
+
+[Dev A] git commit -m docs: add Dev A credit
+[feature/update-readme-a 98c28b9] docs: add Dev A credit
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+[Dev A] git push -u origin feature/update-readme-a
+branch 'feature/update-readme-a' set up to track 'origin/feature/update-readme-a'.
+To <workspace>\work\git-flow-run\origin.git
+ * [new branch]      feature/update-readme-a -> feature/update-readme-a
+
+[Dev B] git switch develop
+Your branch is up to date with 'origin/develop'.
+Switched to branch 'develop'
+
+[Dev B] git pull --ff-only origin develop
+From <workspace>\work\git-flow-run\origin
+ * branch            develop    -> FETCH_HEAD
+   468c79b..cada296  develop    -> origin/develop
+Updating 468c79b..cada296
+Fast-forward
+ src/student_manager.py | 10 ++++++++++
+ src/student_search.py  | 11 +++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 src/student_manager.py
+ create mode 100644 src/student_search.py
+
+[Dev B] git switch -c feature/update-readme-b
+Switched to a new branch 'feature/update-readme-b'
+
+[Dev B] git add .
+
+[Dev B] git commit -m docs: add Dev B credit
+[feature/update-readme-b a73ee0e] docs: add Dev B credit
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+[Dev B] git push -u origin feature/update-readme-b
+branch 'feature/update-readme-b' set up to track 'origin/feature/update-readme-b'.
+To <workspace>\work\git-flow-run\origin.git
+ * [new branch]      feature/update-readme-b -> feature/update-readme-b
+
+[Dev A] git fetch origin
+From <workspace>\work\git-flow-run\origin
+ * [new branch]      feature/update-readme-b -> origin/feature/update-readme-b
+
+[Dev A] git switch develop
+Your branch is up to date with 'origin/develop'.
+Switched to branch 'develop'
+
+[Dev A] git merge --no-ff origin/feature/update-readme-b -m merge: Dev B readme
+Merge made by the 'ort' strategy.
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+[Dev A] git merge --no-ff feature/update-readme-a
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+# Student Manager
+
+<<<<<<< HEAD
+Version 1.0.0 — Nhóm B
+=======
+Version 1.0.0 — Nhóm A
+>>>>>>> feature/update-readme-a
+
+
+[Dev A] git status --short
+UU README.md
+
+[Dev A] git add .
+
+[Dev A] git commit -m merge: resolve README conflict and retain both credits
+[develop 05bea75] merge: resolve README conflict and retain both credits
+
+[Dev A] git status --short
+
+[Dev A] git rm src/student_search.py
+rm 'src/student_search.py'
+
+[Dev A] git add .
+warning: in the working copy of 'src/main.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/student_manager.py', LF will be replaced by CRLF the next time Git touches it
+
+[Dev A] git commit -m feat: integrate add and search in application demo
+[develop c39f619] feat: integrate add and search in application demo
+ 4 files changed, 54 insertions(+), 14 deletions(-)
+ delete mode 100644 src/student_search.py
+
+[Dev A] git push origin develop
+To <workspace>\work\git-flow-run\origin.git
+   cada296..c39f619  develop -> develop
+
+[Dev A] git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+
+[Dev A] git merge --no-ff develop -m release: student manager lab
+Merge made by the 'ort' strategy.
+ README.md              | 25 +++++++++++++++++++++++--
+ src/main.py            | 22 +++++++++++++++++++++-
+ src/student_manager.py | 20 ++++++++++++++++++++
+ 3 files changed, 64 insertions(+), 3 deletions(-)
+ create mode 100644 src/student_manager.py
+
+[Dev A] git push origin main
+To <workspace>\work\git-flow-run\origin.git
+   468c79b..7011af9  main -> main
+
+[Dev A] git tag v1.0.0
+
+[Dev A] git push origin v1.0.0
+To <workspace>\work\git-flow-run\origin.git
+ * [new tag]         v1.0.0 -> v1.0.0
+
+[Dev A] git log --oneline --graph --all
+*   7011af9 release: student manager lab
+|\  
+| * c39f619 feat: integrate add and search in application demo
+| *   05bea75 merge: resolve README conflict and retain both credits
+| |\  
+| | * 98c28b9 docs: add Dev A credit
+| * |   888bfb2 merge: Dev B readme
+| |\ \  
+| | |/  
+| |/|   
+| | * a73ee0e docs: add Dev B credit
+| |/  
+| *   cada296 merge: feature/search-student
+| |\  
+| | * c071bd7 feat: search by ID, name or class
+| |/  
+|/|   
+| * 7a806b6 merge: feature/add-student
+|/| 
+| * 6002bdf feat: add student with duplicate-ID guard
+|/  
+* 468c79b feat: add application entry point
+* b49459d feat: add student model
+* 16b473d chore: initialize student manager
+
+[Dev A] git branch -a
+  develop
+  feature/add-student
+  feature/update-readme-a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/develop
+  remotes/origin/feature/add-student
+  remotes/origin/feature/search-student
+  remotes/origin/feature/update-readme-a
+  remotes/origin/feature/update-readme-b
+  remotes/origin/main
+
+[Dev A] git status --short
+
+[Dev A] git branch feature/search-student origin/feature/search-student
+branch 'feature/search-student' set up to track 'origin/feature/search-student'.
+
+[Dev A] git branch feature/update-readme-b origin/feature/update-readme-b
+branch 'feature/update-readme-b' set up to track 'origin/feature/update-readme-b'.
+
+[Dev A] git bundle create <workspace>\work\submission\Lab5\student-manager.bundle --branches --tags HEAD
+
+[Dev A] git bundle verify <workspace>\work\submission\Lab5\student-manager.bundle
+The bundle contains these 8 refs:
+c39f6191f4db33683ea851b0f70bb573cc8ed3b1 refs/heads/develop
+6002bdfe5db3f7838e32d3c3dda7344127c13b2a refs/heads/feature/add-student
+c071bd783f52fe22eb8738742ffb532586541ef0 refs/heads/feature/search-student
+98c28b9086baa614691e41f0a2fba2433c8b7200 refs/heads/feature/update-readme-a
+a73ee0e4f7923764baf85a3c963e17c9fb500260 refs/heads/feature/update-readme-b
+7011af9301b9a0fa1389f2aae5869e9b5bbef042 refs/heads/main
+7011af9301b9a0fa1389f2aae5869e9b5bbef042 refs/tags/v1.0.0
+7011af9301b9a0fa1389f2aae5869e9b5bbef042 HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+C:/Users/Admin/Documents/Codex/2026-12-17/https-github-com-phamthuongblog-vhbtpm-devops/work/submission/Lab5/student-manager.bundle is okay
+
+$ python src/main.py
+Danh sách sau khi thêm SV004
+Student(student_id='SV001', name='Nguyen Van A', age=20, grade='K20')
+Student(student_id='SV002', name='Tran Thi B', age=21, grade='K20')
+Student(student_id='SV003', name='Le Van C', age=19, grade='K21')
+Student(student_id='SV004', name='Pham Thi D', age=22, grade='K19')
+
+Kết quả tìm theo tên 'thi'
+{'student_id': 'SV002', 'name': 'Tran Thi B', 'age': 21, 'grade': 'K20'}
+{'student_id': 'SV004', 'name': 'Pham Thi D', 'age': 22, 'grade': 'K19'}
+

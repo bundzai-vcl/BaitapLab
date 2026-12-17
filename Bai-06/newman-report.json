@@ -1,0 +1,1672 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "35436483-c28b-45de-a523-99d9507a65a5",
+        "name": "List students",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "students"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "d1119da2-9f15-4595-8a1d-5955b9c50bf7",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Three seeded students', () => pm.expect(pm.response.json().total).to.eql(3));",
+                "pm.test('Returns an array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+              ],
+              "_lastExecutionId": "3332b0ba-32e3-4fa4-b8cc-2c0e71832aa2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "20593306-f68f-4f5a-ba1d-1243be470c77",
+        "name": "Get student",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "students",
+              "SV001"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "f04fd6af-0e9d-471a-928e-84c4264bdacc",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Correct ID', () => pm.expect(pm.response.json().data.id).to.eql('SV001'));",
+                "pm.test('Correct class', () => pm.expect(pm.response.json().data.grade).to.eql('K20'));"
+              ],
+              "_lastExecutionId": "19edc339-649c-4faa-87c4-c3f0e2af307d"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c7f334fd-9e29-421b-b846-34f7b9248b29",
+        "name": "Create student",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "students"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"id\": \"SV010\", \"name\": \"Pham Thi D\", \"age\": 22, \"grade\": \"K20\"}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "b480e182-d060-4e8d-addf-d97adefdd1cc",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                "pm.test('Created record', () => pm.expect(pm.response.json().data.id).to.eql('SV010'));",
+                "pm.test('Created age', () => pm.expect(pm.response.json().data.age).to.eql(22));"
+              ],
+              "_lastExecutionId": "477efe5b-4a75-4c76-a72c-c629526cc3e5"
+            }
+          }
+        ]
+      },
+      {
+        "id": "aca5d046-c43f-48c9-954e-446fa21c138b",
+        "name": "Update student",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "students",
+              "SV010"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"name\": \"Pham Thi D\", \"age\": 22, \"grade\": \"K21\"}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "63e989a5-fa1f-4af2-8f2f-4c72841837ea",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Updated class', () => pm.expect(pm.response.json().data.grade).to.eql('K21'));",
+                "pm.test('ID remains the same', () => pm.expect(pm.response.json().data.id).to.eql('SV010'));"
+              ],
+              "_lastExecutionId": "521b6128-8d21-45ee-b17d-50f898dfe98b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "e2680b97-ee3b-4e04-aa19-7a765a2809f3",
+        "name": "Delete student",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "students",
+              "SV010"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "4a43c0cd-f346-4d06-a438-df967b26106a",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Delete succeeds', () => pm.expect(pm.response.json().success).to.eql(true));",
+                "pm.test('Delete receipt', () => pm.expect(pm.response.json().message).to.eql('Student deleted'));"
+              ],
+              "_lastExecutionId": "3eed1f86-a453-4e22-8a14-0eddf755dd9b"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:3000",
+        "key": "baseUrl"
+      }
+    ],
+    "info": {
+      "_postman_id": "f0eb404b-d5a6-4ce7-a6e1-5adb2f171c86",
+      "name": "Student API Tests",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    }
+  },
+  "environment": {
+    "id": "d7b4c799-6e73-49be-bc66-ff51dd51e052",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:18069",
+        "key": "baseUrl"
+      }
+    ]
+  },
+  "globals": {
+    "id": "c1a3b056-0037-41d0-857a-6f1c6dede366",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 15,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 13.8,
+      "responseMin": 3,
+      "responseMax": 46,
+      "responseSd": 16.191355718407276,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1797525293044,
+      "completed": 1797525293572
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 5,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "d514dc3c-7e58-4919-a443-03dfebdf1e88",
+          "httpRequestId": "50440e09-9fe4-4a54-8868-aaa5982cdd76"
+        },
+        "item": {
+          "id": "35436483-c28b-45de-a523-99d9507a65a5",
+          "name": "List students",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "students"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d1119da2-9f15-4595-8a1d-5955b9c50bf7",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Three seeded students', () => pm.expect(pm.response.json().total).to.eql(3));",
+                  "pm.test('Returns an array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+                ],
+                "_lastExecutionId": "3332b0ba-32e3-4fa4-b8cc-2c0e71832aa2"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18069",
+            "path": [
+              "api",
+              "students"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1eae5a07-7904-45d8-a7ec-684ced458f1d",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18069",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "be223850-2028-4266-868f-cfa7dde1d1df",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'none'; frame-ancestors 'none'"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 16:34:53 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              34,
+              83,
+              86,
+              48,
+              48,
+              49,
+              34,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              78,
+              103,
+              117,
+              121,
+              101,
+              110,
+              32,
+              86,
+              97,
+              110,
+              32,
+              65,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              50,
+              48,
+              44,
+              34,
+              103,
+              114,
+              97,
+              100,
+              101,
+              34,
+              58,
+              34,
+              75,
+              50,
+              48,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              34,
+              83,
+              86,
+              48,
+              48,
+              50,
+              34,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              84,
+              114,
+              97,
+              110,
+              32,
+              84,
+              104,
+              105,
+              32,
+              66,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              50,
+              49,
+              44,
+              34,
+              103,
+              114,
+              97,
+              100,
+              101,
+              34,
+              58,
+              34,
+              75,
+              50,
+              48,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              34,
+              83,
+              86,
+              48,
+              48,
+              51,
+              34,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              76,
+              101,
+              32,
+              86,
+              97,
+              110,
+              32,
+              67,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              49,
+              57,
+              44,
+              34,
+              103,
+              114,
+              97,
+              100,
+              101,
+              34,
+              58,
+              34,
+              75,
+              50,
+              49,
+              34,
+              125,
+              93,
+              44,
+              34,
+              116,
+              111,
+              116,
+              97,
+              108,
+              34,
+              58,
+              51,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 46,
+          "responseSize": 209
+        },
+        "id": "35436483-c28b-45de-a523-99d9507a65a5",
+        "assertions": [
+          {
+            "assertion": "200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "Three seeded students",
+            "skipped": false
+          },
+          {
+            "assertion": "Returns an array",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "b1020f85-b39a-4b7f-956f-67d3bdeb2546",
+          "length": 5,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "876d7ef9-5b6f-4a6a-9415-8a720a36720e"
+        },
+        "item": {
+          "id": "20593306-f68f-4f5a-ba1d-1243be470c77",
+          "name": "Get student",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "students",
+                "SV001"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f04fd6af-0e9d-471a-928e-84c4264bdacc",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Correct ID', () => pm.expect(pm.response.json().data.id).to.eql('SV001'));",
+                  "pm.test('Correct class', () => pm.expect(pm.response.json().data.grade).to.eql('K20'));"
+                ],
+                "_lastExecutionId": "19edc339-649c-4faa-87c4-c3f0e2af307d"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18069",
+            "path": [
+              "api",
+              "students",
+              "SV001"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "6f562fe3-5f5f-4f54-b19f-866cf011f555",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18069",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "75877e41-965b-4724-b73d-95f9a273c90a",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'none'; frame-ancestors 'none'"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 16:34:53 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              34,
+              83,
+              86,
+              48,
+              48,
+              49,
+              34,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              78,
+              103,
+              117,
+              121,
+              101,
+              110,
+              32,
+              86,
+              97,
+              110,
+              32,
+              65,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              50,
+              48,
+              44,
+              34,
+              103,
+              114,
+              97,
+              100,
+              101,
+              34,
+              58,
+              34,
+              75,
+              50,
+              48,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 83
+        },
+        "id": "20593306-f68f-4f5a-ba1d-1243be470c77",
+        "assertions": [
+          {
+            "assertion": "200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "Correct ID",
+            "skipped": false
+          },
+          {
+            "assertion": "Correct class",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "0395afe1-25f7-42a9-95dd-053c7ed8c9d0",
+          "length": 5,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "955897f9-0e70-40de-af40-b7eb761aa404"
+        },
+        "item": {
+          "id": "c7f334fd-9e29-421b-b846-34f7b9248b29",
+          "name": "Create student",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "students"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": \"SV010\", \"name\": \"Pham Thi D\", \"age\": 22, \"grade\": \"K20\"}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b480e182-d060-4e8d-addf-d97adefdd1cc",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "pm.test('Created record', () => pm.expect(pm.response.json().data.id).to.eql('SV010'));",
+                  "pm.test('Created age', () => pm.expect(pm.response.json().data.age).to.eql(22));"
+                ],
+                "_lastExecutionId": "477efe5b-4a75-4c76-a72c-c629526cc3e5"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18069",
+            "path": [
+              "api",
+              "students"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e9374b65-98f9-4b60-9dd2-a19627432bcc",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18069",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "64",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"id\": \"SV010\", \"name\": \"Pham Thi D\", \"age\": 22, \"grade\": \"K20\"}"
+          }
+        },
+        "response": {
+          "id": "fda8c50d-beb5-4cc6-8b3a-d62729fc65ee",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'none'; frame-ancestors 'none'"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 16:34:53 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              34,
+              83,
+              86,
+              48,
+              49,
+              48,
+              34,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              80,
+              104,
+              97,
+              109,
+              32,
+              84,
+              104,
+              105,
+              32,
+              68,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              50,
+              50,
+              44,
+              34,
+              103,
+              114,
+              97,
+              100,
+              101,
+              34,
+              58,
+              34,
+              75,
+              50,
+              48,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 8,
+          "responseSize": 81
+        },
+        "id": "c7f334fd-9e29-421b-b846-34f7b9248b29",
+        "assertions": [
+          {
+            "assertion": "201 Created",
+            "skipped": false
+          },
+          {
+            "assertion": "Created record",
+            "skipped": false
+          },
+          {
+            "assertion": "Created age",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "fd5e46c4-f38f-4752-ae44-176c263a1a3d",
+          "length": 5,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "56f14325-7deb-4f34-af18-eeaaed02aa1f"
+        },
+        "item": {
+          "id": "aca5d046-c43f-48c9-954e-446fa21c138b",
+          "name": "Update student",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "students",
+                "SV010"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Pham Thi D\", \"age\": 22, \"grade\": \"K21\"}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "63e989a5-fa1f-4af2-8f2f-4c72841837ea",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Updated class', () => pm.expect(pm.response.json().data.grade).to.eql('K21'));",
+                  "pm.test('ID remains the same', () => pm.expect(pm.response.json().data.id).to.eql('SV010'));"
+                ],
+                "_lastExecutionId": "521b6128-8d21-45ee-b17d-50f898dfe98b"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18069",
+            "path": [
+              "api",
+              "students",
+              "SV010"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d08b6440-1244-4385-99e2-bdaeb6d884b0",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18069",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "49",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"name\": \"Pham Thi D\", \"age\": 22, \"grade\": \"K21\"}"
+          }
+        },
+        "response": {
+          "id": "ffa83647-515d-46ca-bd50-cd8e3d1ba95e",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'none'; frame-ancestors 'none'"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 16:34:53 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              34,
+              83,
+              86,
+              48,
+              49,
+              48,
+              34,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              80,
+              104,
+              97,
+              109,
+              32,
+              84,
+              104,
+              105,
+              32,
+              68,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              50,
+              50,
+              44,
+              34,
+              103,
+              114,
+              97,
+              100,
+              101,
+              34,
+              58,
+              34,
+              75,
+              50,
+              49,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 81
+        },
+        "id": "aca5d046-c43f-48c9-954e-446fa21c138b",
+        "assertions": [
+          {
+            "assertion": "200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "Updated class",
+            "skipped": false
+          },
+          {
+            "assertion": "ID remains the same",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "151ced0a-4cb5-4740-832c-5b7622214889",
+          "length": 5,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "494cd0b0-c654-400a-bf0a-edf7b8ce95cf"
+        },
+        "item": {
+          "id": "e2680b97-ee3b-4e04-aa19-7a765a2809f3",
+          "name": "Delete student",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "students",
+                "SV010"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4a43c0cd-f346-4d06-a438-df967b26106a",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Delete succeeds', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "pm.test('Delete receipt', () => pm.expect(pm.response.json().message).to.eql('Student deleted'));"
+                ],
+                "_lastExecutionId": "3eed1f86-a453-4e22-8a14-0eddf755dd9b"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "18069",
+            "path": [
+              "api",
+              "students",
+              "SV010"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "74068727-7254-4a40-ac55-7b33963c0a86",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:18069",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "83641cad-516f-4f55-a1b9-53a39613a601",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'none'; frame-ancestors 'none'"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 16:34:53 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              83,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              32,
+              100,
+              101,
+              108,
+              101,
+              116,
+              101,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 7,
+          "responseSize": 44
+        },
+        "id": "e2680b97-ee3b-4e04-aa19-7a765a2809f3",
+        "assertions": [
+          {
+            "assertion": "200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "Delete succeeds",
+            "skipped": false
+          },
+          {
+            "assertion": "Delete receipt",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 498
+    },
+    "failures": [],
+    "error": null
+  }
+}

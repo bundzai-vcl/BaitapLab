@@ -1,0 +1,81 @@
+---
+# ============================================
+# DevOps Lab 4 — Full Stack Playbook
+# Cấu hình: Webservers + All Servers
+# ============================================
+
+# ----- Phần 1: Cấu hình Web Servers -----
+- name: Configure Web Tier
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install common packages
+      apt:
+        name:
+          - curl
+          - git
+          - htop
+          - vim
+        state: present
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Create application directory
+      file:
+        path: /opt/myapp
+        state: directory
+        mode: '0755'
+
+    - name: Deploy application config
+      copy:
+        content: |
+          APP_NAME=DevOpsLab4
+          APP_ENV=production
+          APP_PORT=8080
+        dest: /opt/myapp/config.env
+        mode: '0644'
+
+    - name: Create health check script
+      copy:
+        content: |
+          #!/bin/bash
+          echo "=== Health Check: $(date) ==="
+          echo "Hostname: $(hostname)"
+          echo "Uptime: $(uptime)"
+          echo "Disk: $(df -h / | tail -1)"
+          echo "Memory: $(free -m | grep Mem)"
+        dest: /opt/myapp/health-check.sh
+        mode: '0755'
+
+# ----- Phần 2: Cấu hình tất cả Servers -----
+- name: Setup Monitoring Agents
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Install monitoring tools
+      apt:
+        name:
+          - sysstat
+          - net-tools
+        state: present
+        update_cache: yes
+        cache_valid_time: 3600
+
+- name: Prepare database configuration
+  hosts: dbservers
+  become: yes
+  tasks:
+    - name: Create database configuration directory
+      ansible.builtin.file:
+        path: /opt/lab4-db
+        state: directory
+        mode: '0755'
+    - name: Record database tier configuration
+      ansible.builtin.copy:
+        dest: /opt/lab4-db/tier.env
+        content: |
+          APP_ROLE=database
+          APP_ENV=production
+        mode: '0644'

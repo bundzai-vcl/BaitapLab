@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "Student API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "List students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Three seeded students', () => pm.expect(pm.response.json().total).to.eql(3));",
+              "pm.test('Returns an array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/SV001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Correct ID', () => pm.expect(pm.response.json().data.id).to.eql('SV001'));",
+              "pm.test('Correct class', () => pm.expect(pm.response.json().data.grade).to.eql('K20'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create student",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\": \"SV010\", \"name\": \"Pham Thi D\", \"age\": 22, \"grade\": \"K20\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "pm.test('Created record', () => pm.expect(pm.response.json().data.id).to.eql('SV010'));",
+              "pm.test('Created age', () => pm.expect(pm.response.json().data.age).to.eql(22));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/students/SV010",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Pham Thi D\", \"age\": 22, \"grade\": \"K21\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Updated class', () => pm.expect(pm.response.json().data.grade).to.eql('K21'));",
+              "pm.test('ID remains the same', () => pm.expect(pm.response.json().data.id).to.eql('SV010'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/students/SV010"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Delete succeeds', () => pm.expect(pm.response.json().success).to.eql(true));",
+              "pm.test('Delete receipt', () => pm.expect(pm.response.json().message).to.eql('Student deleted'));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

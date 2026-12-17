@@ -1,0 +1,110 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: student-frontend-config
+  labels: {lab: devops-lab9}
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="vi">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <title>Danh sách sinh viên | DevOps Lab 9</title>
+      <style>
+        body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:#173150; background:#eff4f7; }
+        main { max-width:54rem; margin:4rem auto; padding:2rem; background:white; border-radius:1rem; }
+        table { border-collapse:collapse; width:100%; }
+        td,th { padding:.8rem; text-align:left; border-bottom:1px solid #deebf2; }
+        th { background:#13375b; color:white; }
+        button { padding:.6rem 1.1rem; border:0; border-radius:.35rem; background:#17644b; color:white; cursor:pointer; }
+      </style>
+    </head>
+    <body>
+    <main>
+      <p>Kubernetes · DevOps Lab 9</p>
+      <h1>Danh sách sinh viên</h1>
+      <table>
+        <thead><tr><th>Mã sinh viên</th><th>Họ tên</th><th>Lớp</th></tr></thead>
+        <tbody id="students"></tbody>
+      </table>
+      <p id="status" role="status"></p>
+      <button id="refresh" type="button">Tải lại</button>
+    </main>
+    <script>
+      const table = document.querySelector('#students');
+      const status = document.querySelector('#status');
+      async function load() {
+        status.textContent = 'Đang tải…';
+        try {
+          const response = await fetch('/api/students', { cache: 'no-store' });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const { data } = await response.json();
+          table.replaceChildren();
+          for (const student of data) {
+            const row = table.insertRow();
+            for (const value of [student.id, student.name, student.grade]) {
+              row.insertCell().textContent = value;
+            }
+          }
+          status.textContent = `Đã tải ${data.length} sinh viên.`;
+        } catch (error) {
+          status.textContent = `Không tải được danh sách (${error.message}).`;
+        }
+      }
+      document.querySelector('#refresh').addEventListener('click', load);
+      load();
+    </script>
+    </body>
+    </html>
+  default.conf: |
+    server {
+        listen 80;
+        root /usr/share/nginx/html;
+        location / {
+            try_files $uri $uri/ =404;
+        }
+        location /api/ {
+            proxy_pass http://api-svc:3000;
+            proxy_set_header Host $host;
+        }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-frontend
+  labels: {lab: devops-lab9}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: student-frontend}
+  template:
+    metadata:
+      labels: {app: student-frontend}
+    spec:
+      containers:
+        - name: frontend
+          image: nginx:alpine
+          ports: [{name: http, containerPort: 80}]
+          readinessProbe:
+            httpGet: {path: /, port: http}
+          resources:
+            requests: {cpu: 25m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          volumeMounts:
+            - {name: config, mountPath: /usr/share/nginx/html/index.html, subPath: index.html, readOnly: true}
+            - {name: config, mountPath: /etc/nginx/conf.d/default.conf, subPath: default.conf, readOnly: true}
+      volumes:
+        - name: config
+          configMap: {name: student-frontend-config}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-svc
+  labels: {lab: devops-lab9}
+spec:
+  selector: {app: student-frontend}
+  ports: [{name: http, port: 80, targetPort: http, nodePort: 30081}]
+  type: NodePort

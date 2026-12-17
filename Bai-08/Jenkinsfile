@@ -1,0 +1,83 @@
+pipeline {
+    agent { label 'docker' }
+    options {
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+    }
+    parameters {
+        string(name: 'DOCKERHUB_USER', defaultValue: '', description: 'Docker Hub namespace')
+    }
+    environment {
+        CONTAINER_NAME = 'lab8-cd-production'
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                script {
+                    if (!(params.DOCKERHUB_USER ==~ /[a-z0-9][a-z0-9_-]+/)) {
+                        error 'Set DOCKERHUB_USER to your Docker Hub namespace.'
+                    }
+                    env.IMAGE = "${params.DOCKERHUB_USER}/devops-lab8-app:${env.BUILD_NUMBER}"
+                }
+            }
+        }
+        stage('Build Image') {
+            steps { sh 'docker build --pull -t "$IMAGE" .' }
+        }
+        stage('Smoke Test') {
+            steps {
+                sh '''
+                    test_id=$(docker run -d "$IMAGE")
+                    trap 'docker rm -f "$test_id" >/dev/null' EXIT
+                    for attempt in $(seq 1 25); do
+                        if docker exec "$test_id" wget -qO- http://127.0.0.1:3000/health | grep -q '"OK"'; then
+                            exit 0
+                        fi
+                        sleep 1
+                    done
+                    docker logs "$test_id"
+                    exit 1
+                '''
+            }
+        }
+        stage('Push Registry') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'REGISTRY_USER', passwordVariable: 'REGISTRY_TOKEN')]) {
+                    sh '''
+                        set +x
+                        export DOCKER_CONFIG=$(mktemp -d)
+                        trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+                        printf '%s' "$REGISTRY_TOKEN" | docker login --username "$REGISTRY_USER" --password-stdin
+                        docker push "$IMAGE"
+                    '''
+                }
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh '''
+                    if docker container inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
+                        docker rm -f "$CONTAINER_NAME"
+                    fi
+                    docker run -d --name "$CONTAINER_NAME" --restart unless-stopped -p 127.0.0.1:3000:3000 "$IMAGE"
+                '''
+            }
+        }
+        stage('Verify Deployment') {
+            steps {
+                sh '''
+                    for attempt in $(seq 1 25); do
+                        if curl -fsS http://127.0.0.1:3000/health; then
+                            curl -fsS http://127.0.0.1:3000/
+                            exit 0
+                        fi
+                        sleep 1
+                    done
+                    docker logs "$CONTAINER_NAME"
+                    exit 1
+                '''
+            }
+        }
+    }
+}

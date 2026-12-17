@@ -1,0 +1,75 @@
+[1/4] Static analysis
+SonarQube not configured. Set SONAR_HOST_URL and SONAR_TOKEN to run SonarScanner.
+[2/4] Start local API
+Student API listening on 127.0.0.1:18069
+[3/4] API contract
+newman
+
+Student API Tests
+
+→ List students
+  GET http://127.0.0.1:18069/api/students [200 OK, 514B, 46ms]
+  √  200 OK
+  √  Three seeded students
+  √  Returns an array
+
+→ Get student
+  GET http://127.0.0.1:18069/api/students/SV001 [200 OK, 388B, 5ms]
+  √  200 OK
+  √  Correct ID
+  √  Correct class
+
+→ Create student
+  POST http://127.0.0.1:18069/api/students [201 Created, 391B, 8ms]
+  √  201 Created
+  √  Created record
+  √  Created age
+
+→ Update student
+  PUT http://127.0.0.1:18069/api/students/SV010 [200 OK, 386B, 3ms]
+  √  200 OK
+  √  Updated class
+  √  ID remains the same
+
+→ Delete student
+  DELETE http://127.0.0.1:18069/api/students/SV010 [200 OK, 349B, 7ms]
+  √  200 OK
+  √  Delete succeeds
+  √  Delete receipt
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                5 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                5 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               15 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 528ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 498B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 13ms [min: 3ms, max: 46ms, s.d.: 16ms] │
+└───────────────────────────────────────────────────────────────┘
+[4/4] Defensive response policy checks
+TAP version 13
+# Subtest: Normal API responses use JSON and declare browser controls
+ok 1 - Normal API responses use JSON and declare browser controls
+  ---
+  duration_ms: 98.7519
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 272.4361

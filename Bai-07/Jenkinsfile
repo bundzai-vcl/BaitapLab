@@ -1,0 +1,62 @@
+pipeline {
+    agent any
+    options {
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+        timestamps()
+    }
+    tools { maven 'M3' }
+    parameters {
+        booleanParam(name: 'RUN_SONAR', defaultValue: false, description: 'Run SonarQube analysis')
+    }
+    stages {
+        stage('Checkout') {
+            steps { checkout scm }
+        }
+        stage('Build') {
+            steps { sh 'mvn -B -f sample-java-app/pom.xml clean compile' }
+        }
+        stage('Test') {
+            steps { sh 'mvn -B -f sample-java-app/pom.xml test' }
+            post { always { junit 'sample-java-app/target/surefire-reports/*.xml' } }
+        }
+        stage('SonarQube Analysis') {
+            when { expression { params.RUN_SONAR } }
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh 'mvn -B -f sample-java-app/pom.xml sonar:sonar -Dsonar.projectKey=devops-lab7'
+                }
+            }
+        }
+        stage('Package') {
+            steps {
+                sh 'mvn -B -f sample-java-app/pom.xml package -DskipTests'
+                archiveArtifacts artifacts: 'sample-java-app/target/ci-demo-*.jar', fingerprint: true
+            }
+        }
+        stage('Publish to Nexus') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'nexus-maven', usernameVariable: 'NEXUS_USER', passwordVariable: 'NEXUS_PASS')]) {
+                    sh '''
+                        set +x
+                        umask 077
+                        settings=$(mktemp)
+                        trap 'rm -f "$settings"' EXIT
+                        cat > "$settings" <<'EOF'
+<settings><servers><server>
+  <id>nexus</id>
+  <username>${env.NEXUS_USER}</username>
+  <password>${env.NEXUS_PASS}</password>
+</server></servers></settings>
+EOF
+                        mvn -B -s "$settings" org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy-file \
+                            -DpomFile=sample-java-app/pom.xml \
+                            -Dfile=sample-java-app/target/ci-demo-1.0.0-SNAPSHOT.jar \
+                            -DrepositoryId=nexus \
+                            -Durl=http://nexus:8081/repository/maven-snapshots/
+                    '''
+                }
+            }
+        }
+    }
+}

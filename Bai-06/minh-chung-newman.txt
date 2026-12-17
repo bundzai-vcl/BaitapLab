@@ -1,0 +1,1 @@
+Newman: 5/5 request và 15/15 assertions đạt. Xem dữ liệu đầy đủ trong newman-report.json.

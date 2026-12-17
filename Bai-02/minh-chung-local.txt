@@ -1,0 +1,25 @@
+Lần 1 và lần 2 của setup-dev-env.ps1
+git version 2.51.2.windows.1
+Initialized empty Git repository in C:/Users/Admin/Documents/Codex/2026-12-17/https-github-com-phamthuongblog-vhbtpm-devops/work/lab2-generated/.git/
+Ready: <workspace>/work\lab2-generated
+.git
+docs
+src
+tests
+.gitignore
+git version 2.51.2.windows.1
+Ready: <workspace>/work\lab2-generated
+.git
+docs
+src
+tests
+.gitignore
+
+Kiểm tra HTTP trên Node.js cục bộ (không dùng container)
+{
+  "message": "Hello from Docker!",
+  "lab": "DevOps Lab 2 — Lean Principle",
+  "timestamp": "2026-12-17T16:29:02.874Z",
+  "node_version": "v22.24.0",
+  "platform": "win32"
+}

@@ -1,0 +1,115 @@
+SonarQube 25.12.0.117093
+Quality Gate: OK
+bugs: 0
+code_smells: 3
+ncloc: 87
+vulnerabilities: 0
+security_hotspots: 0
+
+23:34:53.469 INFO  Scanner configuration file: <workspace>/work\tools\sonarscanner\sonar-scanner-6.2.1.4610\bin\..\conf\sonar-scanner.properties
+23:34:53.491 INFO  Project root configuration file: <workspace>/work\submission\Lab6\sonar-project.properties
+23:34:53.513 INFO  SonarScanner CLI 6.2.1.4610
+23:34:53.515 INFO  Java 21.0.13.1 Microsoft (64-bit)
+23:34:53.521 INFO  Windows 11 10.0 amd64
+23:34:53.558 INFO  User cache: <workspace>/work\sonar-user\cache
+23:34:54.444 INFO  JRE provisioning is disabled
+23:34:54.445 INFO  Using the java executable '<workspace>/work\tools\jdk21\jdk-21.0.13.1+2\bin\java.exe' from JAVA_HOME
+23:34:55.452 INFO  Communicating with SonarQube Server 25.12.0.117093
+23:34:56.065 INFO  Starting SonarScanner Engine...
+23:34:56.065 INFO  Java 21.0.13.1 Microsoft (64-bit)
+23:34:57.161 INFO  Load global settings
+23:34:57.313 INFO  Load global settings (done) | time=152ms
+23:34:57.317 INFO  Server id: 147B411E-AaKE2jCQLEmFqHALApI4
+23:34:57.329 INFO  Loading required plugins
+23:34:57.330 INFO  Load plugins index
+23:34:57.375 INFO  Load plugins index (done) | time=44ms
+23:34:57.375 INFO  Load/download plugins
+23:34:57.803 INFO  Load/download plugins (done) | time=428ms
+23:34:58.196 INFO  Process project properties
+23:34:58.217 INFO  Process project properties (done) | time=20ms
+23:34:58.240 INFO  Project key: devops-lab6
+23:34:58.241 INFO  Base dir: <workspace>/work\submission\Lab6
+23:34:58.242 INFO  Working dir: <workspace>/work\submission\Lab6\.scannerwork
+23:34:58.256 INFO  Load project settings for component key: 'devops-lab6'
+23:34:58.308 INFO  Load quality profiles
+23:34:58.492 INFO  Load quality profiles (done) | time=185ms
+23:34:58.542 WARN  SCM provider autodetection failed. Please use "sonar.scm.provider" to define SCM of your project, or disable the SCM Sensor in the project settings.
+23:34:58.555 INFO  Load active rules
+23:34:59.061 INFO  Load active rules (done) | time=506ms
+23:34:59.072 INFO  Load analysis cache
+23:34:59.078 INFO  Load analysis cache (404) | time=5ms
+23:34:59.184 INFO  Preprocessing files...
+23:34:59.205 INFO  1 language detected in 2 preprocessed files (done) | time=21ms
+23:34:59.207 INFO  Loading plugins for detected languages
+23:34:59.208 INFO  Load/download plugins
+23:35:00.014 INFO  Load/download plugins (done) | time=807ms
+23:35:00.254 INFO  Load project repositories
+23:35:00.260 INFO  Load project repositories (done) | time=7ms
+23:35:00.290 INFO  Indexing files...
+23:35:00.290 INFO  Project configuration:
+23:35:00.301 INFO  2 files indexed (done) | time=10ms
+23:35:00.301 INFO  Quality profile for js: Sonar way
+23:35:00.302 INFO  ------------- Run sensors on module DevOps Lab 6 Student API
+23:35:00.346 INFO  Load metrics repository
+23:35:00.373 INFO  Load metrics repository (done) | time=28ms
+23:35:00.830 INFO  Reflections took 95 ms to scan 1 urls, producing 24 keys and 257 values
+23:35:01.108 INFO  Sensor IaC hadolint report Sensor [iac]
+23:35:01.109 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=3ms
+23:35:01.110 INFO  Sensor Java Config Sensor [iac]
+23:35:01.120 INFO  There are no files to be analyzed for the Java language
+23:35:01.121 INFO  Sensor Java Config Sensor [iac] (done) | time=11ms
+23:35:01.121 INFO  Sensor IaC Docker Sensor [iac]
+23:35:01.121 INFO  There are no files to be analyzed for the Docker language
+23:35:01.121 INFO  Sensor IaC Docker Sensor [iac] (done) | time=1ms
+23:35:01.122 INFO  Sensor HTML [web]
+23:35:01.124 INFO  Sensor HTML [web] (done) | time=3ms
+23:35:01.124 INFO  Sensor JavaScript/TypeScript analysis [javascript]
+23:35:02.019 INFO  Detected os: Windows 11 arch: amd64 alpine: false. Platform: WIN_X64
+23:35:02.019 INFO  Deploy location <workspace>/work\sonar-user\js\node-runtime, tagetRuntime: <workspace>/work\sonar-user\js\node-runtime\node.exe,  version: <workspace>/work\sonar-user\js\node-runtime\version.txt
+23:35:11.214 INFO  Using embedded Node.js runtime.
+23:35:11.214 INFO  Using Node.js executable: '<workspace>/work\sonar-user\js\node-runtime\node.exe'.
+23:35:28.953 ERROR [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+23:35:29.743 INFO  Memory configuration: OS (16011 MB), Node.js (4288 MB).
+23:35:29.850 INFO  WebSocket client connected on /ws
+23:35:29.853 INFO  Plugin version: [11.7.1.36988]
+23:35:31.590 ERROR [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+23:35:31.829 INFO  Using generated tsconfig.json file using wildcards <workspace>/work\sonar-temp\tsconfig-BPI0tq.json
+23:35:36.678 INFO  Found 1 tsconfig.json file(s): [<workspace>/work\sonar-temp\tsconfig-BPI0tq.json]
+23:35:36.679 INFO  2 source files to be analyzed
+23:35:36.679 INFO  Creating TypeScript program
+23:35:36.680 INFO  TypeScript(5.9.3) configuration file <workspace>/work\sonar-temp\tsconfig-BPI0tq.json
+23:35:36.680 INFO  2/2 source files have been analyzed
+23:35:36.842 INFO  Hit the cache for 0 out of 2
+23:35:36.843 INFO  Miss the cache for 2 out of 2: ANALYSIS_MODE_INELIGIBLE [2/2]
+23:35:36.843 INFO  Sensor JavaScript/TypeScript analysis [javascript] (done) | time=35718ms
+23:35:36.843 INFO  Sensor CSS Rules [javascript]
+23:35:36.843 INFO  No CSS, PHP, HTML or VueJS files are found in the project. CSS analysis is skipped.
+23:35:36.844 INFO  Sensor CSS Rules [javascript] (done) | time=0ms
+23:35:36.844 INFO  Sensor TextAndSecretsSensor [text]
+23:35:36.871 INFO  Available processors: 16
+23:35:36.871 INFO  Using 16 threads for analysis.
+23:35:37.375 INFO  Start fetching files for the text and secrets analysis
+23:35:37.492 INFO  Using JGit to retrieve untracked files
+23:35:37.582 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+23:35:37.583 INFO  Starting the text and secrets analysis
+23:35:37.586 INFO  2 source files to be analyzed for the text and secrets analysis
+23:35:37.604 INFO  2/2 source files have been analyzed for the text and secrets analysis
+23:35:37.607 INFO  Sensor TextAndSecretsSensor [text] (done) | time=763ms
+23:35:37.611 INFO  ------------- Run sensors on project
+23:35:37.790 INFO  Sensor Zero Coverage Sensor
+23:35:37.800 INFO  Sensor Zero Coverage Sensor (done) | time=11ms
+23:35:37.801 INFO  ------------- Gather SCA dependencies on project
+23:35:37.805 INFO  Dependency analysis skipped
+23:35:37.808 INFO  SCM Publisher No SCM system was detected. You can use the 'sonar.scm.provider' property to explicitly specify it.
+23:35:37.812 INFO  CPD Executor Calculating CPD for 1 file
+23:35:37.822 INFO  CPD Executor CPD calculation finished (done) | time=9ms
+23:35:38.072 INFO  Analysis report generated in 241ms, dir size=275.1 kB
+23:35:38.564 INFO  Analysis report compressed in 490ms, zip size=38.4 kB
+23:35:41.735 INFO  Analysis report uploaded in 3170ms
+23:35:41.739 INFO  ------------- Check Quality Gate status
+23:35:41.739 INFO  Waiting for the analysis report to be processed (max 300s)
+23:35:51.855 INFO  QUALITY GATE STATUS: PASSED - View details on http://127.0.0.1:<local-port>/dashboard?id=devops-lab6
+23:35:52.108 INFO  Analysis total time: 54.222 s
+23:35:52.109 INFO  SonarScanner Engine completed successfully
+23:35:52.682 INFO  EXECUTION SUCCESS
+23:35:52.684 INFO  Total time: 59.221s
